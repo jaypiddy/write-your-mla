@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Write Your MLA — email your BC representative</title>
+<meta name="description" content="Find your British Columbia MLA by postal code or community and email them in a minute. Independent, free, and nothing you write is stored.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --y: #FFD60A;
+    --k: #111111;
+    --r: #D7261E;
+    --w: #FFFFFF;
+    --g: #444444;
+    --gut: clamp(20px, 4vw, 48px);
+    --display: 'Anton', Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+    --body: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--y); color: var(--k); font: 500 17px/1.5 var(--body); overflow-x: clip; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 32px var(--gut) 0; display: flex; flex-direction: column; gap: 40px; }
+  main { display: flex; flex-direction: column; gap: 40px; }
+  a { color: inherit; }
+  [hidden] { display: none !important; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  :focus-visible { outline: 4px solid #0B3BFF; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--w); }
+
+  /* Full-bleed colour bands */
+  .bleed { background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+
+  /* Type */
+  .display { font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; }
+  .shout { font: 400 min(190px, 15.5vw)/.92 var(--display); text-transform: uppercase; letter-spacing: .01em; margin: 0; }
+  .shout span { display: block; white-space: nowrap; }
+  .red { color: var(--r); }
+  .label { display: block; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 8px; }
+  .label .opt { font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .tag { align-self: flex-start; display: inline-block; background: var(--k); color: var(--y); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; margin: 0; }
+
+  /* Top bar */
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+  .mark { background: var(--k); color: var(--y); font: 400 26px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 9px 14px; }
+  .tagline { font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; margin: 0; }
+
+  /* Hero */
+  .hero { display: flex; flex-direction: column; }
+  .hero-row { display: flex; gap: 32px 56px; flex-wrap: wrap; align-items: flex-start; margin-top: 28px; }
+  .hero-main { flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+  .hero-side { flex: 0 1 380px; min-width: 0; position: relative; padding-top: 28px; }
+  .lede { font-size: clamp(19px, 2.2vw, 24px); line-height: 1.35; margin: 0; max-width: 600px; }
+  .lede strong { font-weight: 800; }
+  @media (min-width: 1100px) {
+    .hero-side { margin-top: calc(min(190px, 15.5vw) * -1.02); }
+  }
+  @media (max-width: 640px) {
+    .shout { font-size: 26vw; }
+    .shout span:first-child { white-space: normal; }
+  }
+
+  .how { background: var(--w); border: 3px solid var(--k); box-shadow: 10px 10px 0 var(--k); transform: rotate(1.5deg); padding: 28px; }
+  .how ol { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: how; display: flex; flex-direction: column; gap: 14px; }
+  .how li { counter-increment: how; display: flex; gap: 14px; align-items: baseline; font: 400 30px/1.05 var(--display); text-transform: uppercase; }
+  .how li::before { content: counter(how); flex: none; width: 40px; height: 40px; display: grid; place-items: center; background: var(--k); color: var(--y); font-size: 24px; }
+  .stamp { position: absolute; top: -6px; right: -6px; width: 124px; height: 124px; border-radius: 50%; background: var(--k); color: var(--y); transform: rotate(-12deg); display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--display); text-transform: uppercase; text-align: center; line-height: 1.05; }
+  .stamp b { font-weight: 400; font-size: 30px; }
+  .stamp span { font-size: 15px; letter-spacing: .06em; }
+
+  /* Search */
+  .combo { position: relative; max-width: 600px; }
+  .find { display: flex; flex-wrap: wrap; box-shadow: 8px 8px 0 var(--k); }
+  #q { flex: 1 1 220px; min-width: 0; height: 68px; border: 3px solid var(--k); border-radius: 0; background: var(--w); color: var(--k); font: 700 22px var(--body); padding: 0 18px; -webkit-appearance: none; appearance: none; }
+  #findBtn { flex: 1 0 auto; height: 68px; border: 3px solid var(--k); background: var(--k); color: var(--y); font: 400 24px var(--display); letter-spacing: .04em; text-transform: uppercase; padding: 0 26px; cursor: pointer; }
+  #findBtn:hover { background: var(--r); color: var(--w); }
+  ::placeholder { color: #555555; opacity: 1; }
+  .list { position: absolute; z-index: 5; left: 0; right: 0; top: calc(100% + 16px); margin: 0; padding: 0; list-style: none; background: var(--w); border: 3px solid var(--k); box-shadow: 8px 8px 0 var(--k); max-height: 372px; overflow: auto; }
+  .list li { padding: 11px 16px; min-height: 62px; cursor: pointer; border-bottom: 2px solid var(--k); }
+  .list li:last-child { border-bottom: 0; }
+  .list li[aria-selected=true], .list li:hover { background: var(--k); color: var(--y); }
+  .list .main { font-weight: 800; font-size: 18px; }
+  .list .sub { font-size: 13px; color: var(--g); }
+  .list li[aria-selected=true] .sub, .list li:hover .sub { color: var(--w); }
+  .status { margin: 0; font-size: 17px; font-weight: 700; max-width: 600px; }
+  .status:empty { display: none; }
+  .status.warn { background: var(--k); color: var(--w); padding: 10px 14px; }
+  .choices { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); max-width: 760px; }
+  .choice { text-align: left; font: inherit; color: var(--k); cursor: pointer; background: var(--w); border: 3px solid var(--k); box-shadow: 6px 6px 0 var(--k); padding: 14px 16px; min-height: 44px; }
+  .choice:hover { background: var(--k); color: var(--y); }
+  .choice b { display: block; font: 400 26px/1.05 var(--display); text-transform: uppercase; }
+  .choice span { display: block; font-size: 15px; font-weight: 700; margin-top: 4px; }
+
+  /* Result: MLA + letter */
+  #result { display: flex; flex-direction: column; gap: 40px; scroll-margin-top: 16px; }
+  .result { display: flex; gap: 40px 56px; flex-wrap: wrap; align-items: flex-start; border-top: 6px solid var(--k); padding-top: 40px; }
+  .who { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px; }
+  .mla-name { font: 400 clamp(52px, 8vw, 104px)/.94 var(--display); text-transform: uppercase; margin: 0 0 14px; overflow-wrap: anywhere; }
+  .mla-meta { margin: 0; font-size: 18px; }
+  .roles { margin: 4px 0 0; padding: 0; list-style: none; font-size: 18px; }
+  .emailbox { margin-top: 22px; display: flex; flex-wrap: wrap; box-shadow: 8px 8px 0 var(--k); }
+  .emailbox code { flex: 1 1 310px; min-width: 0; background: var(--w); border: 3px solid var(--k); padding: 10px 16px; min-height: 60px; display: flex; align-items: center; font: 800 16px/1.3 var(--body); overflow-wrap: anywhere; }
+  .offices { margin-top: 22px; font-size: 15px; }
+  .offices p { margin: 0; }
+  .offices a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .again { align-self: flex-start; background: none; border: 0; padding: 0; min-height: 44px; font: 800 14px var(--body); letter-spacing: .06em; text-transform: uppercase; text-decoration: underline; color: var(--k); cursor: pointer; }
+  .tips { background: var(--k); color: var(--w); padding: 26px 28px; transform: rotate(-1.2deg); margin-top: 12px; }
+  .tips h2 { margin: 0 0 12px; font: 400 30px/1 var(--display); text-transform: uppercase; color: var(--y); }
+  .tips ul { margin: 0; padding-left: 20px; font-size: 16px; display: flex; flex-direction: column; gap: 6px; }
+
+  .sheet { flex: 1.25 1 480px; min-width: 0; background: var(--w); border: 3px solid var(--k); box-shadow: 12px 12px 0 var(--k); padding: clamp(20px, 3vw, 36px); }
+  .sheet h2 { margin: 0 0 20px; font: 400 clamp(38px, 5vw, 52px)/1 var(--display); text-transform: uppercase; }
+  #form { display: flex; flex-direction: column; gap: 20px; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .row .field { flex: 1 1 200px; }
+  .field { min-width: 0; }
+  .field input, .field textarea { width: 100%; border: 3px solid var(--k); border-radius: 0; background: var(--w); color: var(--k); font: 600 18px/1.5 var(--body); padding: 0 14px; }
+  .field input { height: 54px; }
+  .field textarea { min-height: 220px; padding: 12px 14px; resize: vertical; display: block; }
+  .help { margin: 6px 0 0; font-size: 14px; color: var(--g); }
+  .check { display: flex; gap: 12px; align-items: center; min-height: 44px; font-size: 16px; }
+  .check input { width: 24px; height: 24px; margin: 0; accent-color: var(--k); flex: none; }
+  .error { margin: 0; background: var(--k); color: var(--w); font-weight: 700; padding: 12px 14px; }
+  .note { margin: 0; background: var(--y); border: 2px solid var(--k); padding: 12px 14px; font-size: 15px; font-weight: 700; }
+  .note:empty { display: none; }
+
+  .btn { font: 800 16px/1 var(--body); cursor: pointer; min-height: 50px; padding: 0 18px; border: 3px solid var(--k); border-radius: 0; background: var(--w); color: var(--k); display: inline-flex; align-items: center; justify-content: center; }
+  .btn:hover { background: var(--y); }
+  .btn.primary { width: 100%; min-height: 68px; background: var(--r); color: var(--w); font: 400 clamp(22px, 3vw, 28px)/1 var(--display); letter-spacing: .04em; text-transform: uppercase; box-shadow: 6px 6px 0 var(--k); }
+  .btn.primary:hover { background: var(--k); color: var(--y); }
+  .btn.small, .btn.dark { background: var(--k); color: var(--y); font: 400 18px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; min-height: 60px; flex: 1 0 auto; }
+  .btn.small:hover, .btn.dark:hover { background: var(--r); color: var(--w); }
+  .other { display: flex; flex-direction: column; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  details { border-top: 3px solid var(--k); }
+  summary { cursor: pointer; font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; padding: 14px 0; min-height: 44px; }
+  .preview { border: 2px solid var(--k); padding: 14px; font-size: 15px; overflow-wrap: anywhere; }
+  .preview dl { margin: 0 0 10px; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+  .preview dt { font-weight: 800; }
+  .preview dd { margin: 0; }
+  .preview pre { margin: 0; white-space: pre-wrap; font: inherit; border-top: 2px solid var(--k); padding-top: 10px; }
+
+  .pass { --band: var(--r); color: var(--w); padding: 32px 0; display: flex; gap: 20px 32px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .pass h2 { margin: 0; flex: 1 1 420px; font: 400 clamp(32px, 4.4vw, 48px)/1 var(--display); text-transform: uppercase; }
+
+  /* Why */
+  .killer { --band: var(--r); color: var(--w); padding: clamp(36px, 5vw, 56px) 0 clamp(40px, 5vw, 60px); display: flex; flex-direction: column; gap: 22px; }
+  .killer .tag { transform: rotate(-2deg); font-size: 15px; padding: 9px 14px; }
+  .killer h2 { margin: 0; font: 400 min(92px, 13vw)/.98 var(--display); text-transform: uppercase; letter-spacing: .01em; max-width: 1100px; }
+  .beats { display: flex; gap: 28px 40px; flex-wrap: wrap; }
+  .beat { flex: 1 1 260px; min-width: 0; border-top: 6px solid var(--k); padding-top: 18px; }
+  .beat h3 { margin: 0 0 10px; font: 400 clamp(32px, 3.4vw, 40px)/1 var(--display); text-transform: uppercase; }
+  .beat p { margin: 0; font-size: 18px; }
+  .stats { --band: var(--k); color: var(--w); padding: 28px 0; display: flex; gap: 24px 48px; flex-wrap: wrap; align-items: center; }
+  .stat { flex: 1 1 320px; display: flex; gap: 20px; align-items: center; }
+  .stat b { font: 400 clamp(64px, 8vw, 96px)/1 var(--display); }
+  .stat:first-child b { color: var(--y); }
+  .stat p { margin: 0; font-size: 17px; line-height: 1.35; max-width: 280px; }
+  .src { flex: 0 1 240px; margin: 0; font-size: 13px; line-height: 1.45; color: #CFCFCF; }
+
+  footer { font-size: 14px; padding: 0 0 40px; max-width: 760px; }
+  footer p { margin: 0 0 8px; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: rise .28s cubic-bezier(.2, .7, .2, 1); }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+    .btn:active, #findBtn:active, .choice:active { transform: translate(2px, 2px); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div class="mark">Write Your MLA</div>
+    <p class="tagline">Independent citizen tool · British Columbia · Not a government site</p>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="shout">
+      <h1 class="shout" id="shout"><span>Don't post it.</span> <span class="red">Send it.</span></h1>
+      <div class="hero-row">
+        <div class="hero-main">
+          <p class="lede">Don't post your gripes on social. Send them to your MLA. <strong>Same effort. A very different outcome.</strong></p>
+          <div class="combo">
+            <label for="q" class="label">Postal code or community <span class="opt">(a riding or MLA name works too)</span></label>
+            <div class="find">
+              <input id="q" type="text" autocomplete="off" spellcheck="false" enterkeyhint="search"
+                     placeholder="V8W 1P6 or Kamloops"
+                     role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
+              <button type="button" id="findBtn">Find my MLA →</button>
+            </div>
+            <ul id="list" class="list" role="listbox" aria-label="Matches" hidden></ul>
+          </div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+          <div id="choices" class="choices" hidden></div>
+        </div>
+        <div class="hero-side">
+          <div class="how">
+            <p class="tag">How it works</p>
+            <ol>
+              <li>Find your MLA</li>
+              <li>Say it in your words</li>
+              <li>Send it from your own email</li>
+            </ol>
+          </div>
+          <div class="stamp" aria-hidden="true"><b>5 min</b><span>No account</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="result" hidden>
+      <div class="result">
+        <section id="mlaStep" class="who" aria-label="Your MLA" hidden>
+          <p class="tag" id="ridingLine"></p>
+          <div id="mlaCard"></div>
+          <button type="button" class="again" id="again">← Not your MLA? Search again</button>
+          <aside class="tips">
+            <h2>What gets an email read</h2>
+            <ul>
+              <li>Say you live in the riding. Offices answer constituents first.</li>
+              <li>One issue. Say what you want done.</li>
+              <li>A short personal story beats a long argument.</li>
+              <li>Ask for a reply. Stay polite, even when you're angry.</li>
+            </ul>
+          </aside>
+        </section>
+
+        <section id="writeStep" class="sheet" aria-labelledby="s3" hidden>
+          <h2 id="s3">Say it in your words.</h2>
+          <form id="form" novalidate>
+            <div class="row">
+              <div class="field">
+                <label for="name" class="label">Your name</label>
+                <input id="name" type="text" autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="addr" class="label">Postal code or address</label>
+                <input id="addr" type="text" autocomplete="postal-code">
+              </div>
+            </div>
+            <div class="field">
+              <label for="subject" class="label">Subject</label>
+              <input id="subject" type="text" placeholder="What is this about, in a few words">
+            </div>
+            <div class="field">
+              <label for="msg" class="label">Message</label>
+              <textarea id="msg" placeholder="What is the issue, how does it affect you, and what do you want your MLA to do?"></textarea>
+              <p class="help">We add the greeting, your name and your riding for you.</p>
+            </div>
+            <div class="check" id="ccRow" hidden>
+              <input type="checkbox" id="cc" checked>
+              <label for="cc">Also copy the constituency office <span id="ccAddr"></span></label>
+            </div>
+            <p id="formError" class="error" role="alert" hidden></p>
+            <button class="btn primary" type="submit" data-via="mailto">Open in my email app →</button>
+            <p id="sendNote" class="note" role="status"></p>
+            <div class="other">
+              <span class="label" id="otherL">Other ways to send</span>
+              <div class="actions" role="group" aria-labelledby="otherL">
+                <button class="btn" type="submit" data-via="gmail">Gmail</button>
+                <button class="btn" type="submit" data-via="outlook">Outlook.com</button>
+                <button class="btn" type="button" id="copyMsg">Copy message</button>
+              </div>
+            </div>
+            <details>
+              <summary>Preview the email</summary>
+              <div class="preview">
+                <dl>
+                  <dt>To</dt><dd id="pvTo"></dd>
+                  <dt id="pvCcT">Cc</dt><dd id="pvCc"></dd>
+                  <dt>Subject</dt><dd id="pvSub"></dd>
+                </dl>
+                <pre id="pvBody"></pre>
+              </div>
+            </details>
+          </form>
+        </section>
+      </div>
+
+      <section class="pass bleed on-dark" aria-labelledby="passH">
+        <h2 id="passH">Sent it? Now pass it on to a neighbour.</h2>
+        <button type="button" class="btn dark" id="share" style="flex: 0 0 auto">Copy the link</button>
+      </section>
+    </div>
+
+    <section class="killer bleed on-dark" aria-labelledby="killerH">
+      <p class="tag">Social media is a democracy killer</p>
+      <h2 id="killerH">It's a suggestion box nobody checks.</h2>
+    </section>
+
+    <section class="beats" aria-label="Why sending beats posting">
+      <div class="beat">
+        <h3>It feels like action.</h3>
+        <p>Posting scratches the same itch as doing something. The anger goes out, the likes come in, and it feels handled.</p>
+      </div>
+      <div class="beat">
+        <h3>It isn't.</h3>
+        <p>Nobody with a vote has to read your feed. It reaches people who already agree with you, and then it scrolls away.</p>
+      </div>
+      <div class="beat">
+        <h3 class="red">This is.</h3>
+        <p>An email to your MLA goes to the one office that answers to you. Ask for a reply. Then vote on how they handled it.</p>
+      </div>
+    </section>
+
+    <section class="stats bleed on-dark" aria-label="What the evidence says">
+      <div class="stat"><b>88%</b><p>of legislative staff say a personal email from a constituent influences an undecided member.</p></div>
+      <div class="stat"><b>42%</b><p>say the same about comments on social media.</p></div>
+      <p class="src">US Congressional Management Foundation staff survey, as reported by <a href="https://clickz.com/?p=52975" rel="noopener">ClickZ (2011)</a> and <a href="https://rollcall.com/2015/07/21/how-to-write-a-better-letter-to-congress-commentary/" rel="noopener">Roll Call (2015)</a>. Nobody has measured this in BC yet.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p id="dataLine"></p>
+    <p>This is an independent tool and is not run by or affiliated with the Legislative Assembly of British Columbia. Member and riding information comes from the Assembly's public records at <a href="https://www.leg.bc.ca/members" rel="noopener">leg.bc.ca</a>.</p>
+    <p>Privacy: your message never leaves your browser until you send it from your own email. If you search by postal code, only the postal code is sent to the Assembly's lookup service. The typefaces load from Google Fonts.</p>
+  </footer>
+</div>
+
+<script src="mla-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const API = 'https://api.lims.leg.bc.ca/graphql';
+  const LIST_QUERY = '{ allConstituencies(orderBy:NAME_ASC,condition:{active:true}){ nodes{ id name communities:communitiesByConstituencyId{nodes{title}} offices:constituencyOfficesByConstituencyId(condition:{active:true}){nodes{address city postalcode email phoneNumber tollFreePhone}} reps:memberParliamentsByConstituencyId(condition:{active:true},filter:{parliamentByParliamentId:{endDate:{isNull:true}}}){nodes{ isHonourable party:partyByPartyId{name} member:memberByMemberId{firstName lastName legislativeEmail} roles:memberRolesByMemberParliamentId(condition:{active:true}){nodes{roleByRoleId{title}}} }} } } }';
+  const POSTAL_QUERY = 'query($pc:String!){ allPostalCodeLookups(condition:{postalCode:$pc}){ nodes{ constituencyByConstituencyId{ id name } } } }';
+
+  const $ = id => document.getElementById(id);
+  const el = (tag, props = {}, ...kids) => {
+    const n = Object.assign(document.createElement(tag), props);
+    for (const k of kids) if (k != null) n.append(k);
+    return n;
+  };
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const phone = p => {
+    const d = String(p || '').replace(/\D/g, '');
+    return d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)}-${d.slice(6)}` : (p || '');
+  };
+  const isEmail = s => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s || '');
+
+  let ridings = [], items = [], current = null, listRows = [], active = -1;
+
+  /* ---------- data ---------- */
+  function load(data) {
+    const out = [];
+    for (const n of data.allConstituencies.nodes) {
+      const rep = n.reps.nodes[0];
+      const m = rep && rep.member;
+      const email = m && isEmail((m.legislativeEmail || '').trim()) ? m.legislativeEmail.trim() : '';
+      out.push({
+        id: n.id,
+        name: n.name,
+        mla: m ? {
+          name: `${m.firstName} ${m.lastName}`.trim(),
+          hon: !!rep.isHonourable,
+          party: rep.party ? rep.party.name : '',
+          email,
+          roles: [...new Set(rep.roles.nodes.map(r => r.roleByRoleId && r.roleByRoleId.title).filter(Boolean))]
+        } : null,
+        offices: n.offices.nodes.map(o => ({ ...o, email: isEmail((o.email || '').trim()) ? o.email.trim() : '' })),
+        communities: [...new Set(n.communities.nodes.map(c => c.title.trim()).filter(Boolean))]
+      });
+    }
+    if (out.length < 50) throw new Error('short list');
+    ridings = out;
+
+    const byTitle = new Map();
+    ridings.forEach((r, i) => r.communities.forEach(c => {
+      if (!byTitle.has(c)) byTitle.set(c, []);
+      byTitle.get(c).push(i);
+    }));
+    items = [];
+    for (const [label, idx] of byTitle) items.push({ kind: 0, label, key: norm(label), idx });
+    ridings.forEach((r, i) => {
+      items.push({ kind: 1, label: r.name, key: norm(r.name), idx: [i] });
+      if (r.mla) items.push({ kind: 2, label: r.mla.name, key: norm(r.mla.name), idx: [i] });
+    });
+  }
+
+  function search(q) {
+    const nq = norm(q);
+    if (!nq) return [];
+    const hits = [];
+    for (const it of items) {
+      let s;
+      if (it.key === nq) s = 0;
+      else if (it.key.startsWith(nq)) s = 1;
+      else if ((' ' + it.key).includes(' ' + nq)) s = 2;
+      else if (nq.length > 2 && it.key.includes(nq)) s = 3;
+      else continue;
+      hits.push([s, it]);
+    }
+    hits.sort((a, b) => a[0] - b[0] || a[1].kind - b[1].kind || a[1].label.length - b[1].label.length || a[1].label.localeCompare(b[1].label));
+    return hits.slice(0, 8).map(h => h[1]);
+  }
+
+  /* ---------- search UI ---------- */
+  const q = $('q'), list = $('list'), status = $('status'), choices = $('choices');
+  const KIND = ['Community', 'Riding', 'MLA'];
+  const POSTAL = /^([A-Za-z]\d[A-Za-z])[ -]?(\d[A-Za-z]\d)$/;
+
+  function setStatus(text, warn) {
+    status.textContent = text || '';
+    status.classList.toggle('warn', !!warn);
+  }
+  function closeList() {
+    list.hidden = true; list.replaceChildren(); listRows = []; active = -1;
+    q.setAttribute('aria-expanded', 'false'); q.removeAttribute('aria-activedescendant');
+  }
+  function subline(it) {
+    if (it.idx.length > 1) return `${KIND[it.kind]} · spans ${it.idx.length} ridings`;
+    const r = ridings[it.idx[0]];
+    const who = r.mla ? r.mla.name : 'seat vacant';
+    if (it.kind === 0) return `Community · ${r.name} · ${who}`;
+    if (it.kind === 1) return `Riding · ${who}`;
+    return `MLA · ${r.name}`;
+  }
+  function openList(rows) {
+    listRows = rows; active = -1;
+    list.replaceChildren(...rows.map((it, i) => {
+      const li = el('li', { id: 'opt' + i, role: 'option' },
+        el('div', { className: 'main', textContent: it.label }),
+        el('div', { className: 'sub', textContent: subline(it) }));
+      li.setAttribute('aria-selected', 'false');
+      li.addEventListener('mousedown', e => { e.preventDefault(); pick(it); });
+      return li;
+    }));
+    list.hidden = !rows.length;
+    q.setAttribute('aria-expanded', String(!!rows.length));
+  }
+  function setActive(i) {
+    active = i;
+    [...list.children].forEach((li, k) => li.setAttribute('aria-selected', String(k === i)));
+    if (i >= 0) { q.setAttribute('aria-activedescendant', 'opt' + i); list.children[i].scrollIntoView({ block: 'nearest' }); }
+    else q.removeAttribute('aria-activedescendant');
+  }
+  function pick(it) {
+    closeList();
+    q.value = it.label;
+    if (it.idx.length === 1) { choices.hidden = true; setStatus(''); show(ridings[it.idx[0]]); return; }
+    setStatus(`${it.label} is split across ${it.idx.length} ridings. Enter your postal code above to get the exact one, or choose your riding:`);
+    showChoices(it.idx.map(i => ridings[i]));
+  }
+  function showChoices(rs) {
+    choices.replaceChildren(...rs.map(r => {
+      const b = el('button', { type: 'button', className: 'choice' },
+        el('b', { textContent: r.name }),
+        el('span', { textContent: r.mla ? r.mla.name : 'Seat vacant' }));
+      b.addEventListener('click', () => { choices.hidden = true; setStatus(''); show(r); });
+      return b;
+    }));
+    choices.hidden = false;
+  }
+
+  let postalSeq = 0;
+  async function lookupPostal(m) {
+    const pc = (m[1] + m[2]).toUpperCase();
+    const pretty = `${pc.slice(0, 3)} ${pc.slice(3)}`;
+    closeList(); choices.hidden = true;
+    if (pc[0] !== 'V') { setStatus(`${pretty} is not a BC postal code. BC postal codes start with V.`, true); return; }
+    const seq = ++postalSeq;
+    setStatus(`Looking up ${pretty}…`);
+    try {
+      const res = await gql(POSTAL_QUERY, { pc }, 8000);
+      if (seq !== postalSeq) return;
+      const ids = [...new Set(res.allPostalCodeLookups.nodes.map(n => n.constituencyByConstituencyId).filter(Boolean).map(c => c.id))];
+      const found = ids.map(id => ridings.find(r => r.id === id)).filter(Boolean);
+      if (!found.length) { setStatus(`No riding found for ${pretty}. Check the code, or search by your community's name instead.`, true); return; }
+      if (!$('addr').value.trim() || POSTAL.test($('addr').value.trim())) $('addr').value = pretty;
+      if (found.length === 1) { setStatus(''); show(found[0]); return; }
+      setStatus(`${pretty} touches ${found.length} ridings. Choose yours:`);
+      showChoices(found);
+    } catch (e) {
+      if (seq !== postalSeq) return;
+      setStatus('The postal code lookup is not responding right now. Search by your community or riding name instead.', true);
+    }
+  }
+
+  let debounce;
+  q.addEventListener('input', () => {
+    clearTimeout(debounce);
+    const v = q.value.trim();
+    const m = v.match(POSTAL);
+    if (m) { debounce = setTimeout(() => lookupPostal(m), 250); return; }
+    postalSeq++;
+    choices.hidden = true;
+    const rows = search(v);
+    openList(rows);
+    if (!v) setStatus('');
+    else if (rows.length) setStatus('');
+    else if (/^[A-Za-z]\d/.test(v)) setStatus('Keep typing your full postal code, like V8W 1P6.');
+    else setStatus('No match yet. Try a nearby town, or use your postal code.', true);
+  });
+  q.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && listRows.length) { e.preventDefault(); setActive((active + 1) % listRows.length); }
+    else if (e.key === 'ArrowUp' && listRows.length) { e.preventDefault(); setActive((active - 1 + listRows.length) % listRows.length); }
+    else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (listRows.length) pick(listRows[Math.max(active, 0)]);
+      else { const m = q.value.trim().match(POSTAL); if (m) { clearTimeout(debounce); lookupPostal(m); } }
+    }
+    else if (e.key === 'Escape') closeList();
+  });
+  q.addEventListener('blur', closeList);
+  $('findBtn').addEventListener('click', () => {
+    const v = q.value.trim();
+    const m = v.match(POSTAL);
+    clearTimeout(debounce);
+    if (m) return lookupPostal(m);
+    const rows = search(v);
+    if (rows.length) return pick(rows[0]);
+    setStatus(v ? 'No match yet. Try a nearby town, or use your postal code.' : 'Type your postal code or community first.', true);
+    q.focus();
+  });
+  $('again').addEventListener('click', () => {
+    q.value = ''; setStatus(''); choices.hidden = true;
+    $('shout').scrollIntoView({ block: 'start' });
+    q.focus();
+  });
+  $('share').addEventListener('click', () => copy(location.href.split('#')[0], $('share'), 'Copy the link'));
+  q.addEventListener('focus', () => { if (!POSTAL.test(q.value.trim()) && !current) openList(search(q.value)); });
+
+  /* ---------- MLA card ---------- */
+  function copyButton(text, label) {
+    const b = el('button', { type: 'button', className: 'btn small', textContent: label });
+    b.addEventListener('click', () => copy(text, b, label));
+    return b;
+  }
+  async function copy(text, btn, label) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const t = el('textarea', { value: text }); document.body.append(t); t.select();
+      try { document.execCommand('copy'); } finally { t.remove(); }
+    }
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = label; }, 1600);
+  }
+
+  function show(r, quiet) {
+    current = r;
+    const card = $('mlaCard');
+    const m = r.mla;
+    // Office records can lag behind an election and still carry a former member's personal
+    // "Name.MLA@leg.bc.ca" address, so only a shared office mailbox is ever used here.
+    const officeEmail = (r.offices.find(o => o.email && !/\.mla@leg\.bc\.ca$/i.test(o.email)) || {}).email || '';
+    const to = (m && m.email) || officeEmail;
+
+    $('ridingLine').textContent = `Your MLA · ${r.name}`;
+    const main = el('div', { className: 'mla-main' });
+    if (m) {
+      main.append(
+        el('p', { className: 'mla-name', textContent: (m.hon ? 'Hon. ' : '') + m.name }),
+        el('p', { className: 'mla-meta', textContent: m.party }));
+      if (m.roles.length) main.append(el('ul', { className: 'roles' }, ...m.roles.map(t => el('li', { textContent: t }))));
+    } else {
+      main.append(
+        el('p', { className: 'mla-name', textContent: 'Seat currently vacant' }),
+        el('p', { className: 'mla-meta', textContent: 'There is no sitting MLA for this riding right now.' }));
+    }
+    const box = to
+      ? el('div', { className: 'emailbox' }, el('code', { textContent: to }), copyButton(to, 'Copy address'))
+      : el('p', { className: 'error', textContent: 'No public email address is listed for this riding. Try the phone number below.' });
+
+    const offices = el('div', { className: 'offices' });
+    r.offices.forEach(o => {
+      const bits = [[o.address, o.city, o.postalcode].filter(Boolean).join(', ')];
+      const p = el('p', {}, 'Constituency office: ' + bits[0]);
+      const ph = o.phoneNumber || o.tollFreePhone;
+      if (ph) p.append(' · ', el('a', { href: 'tel:+1' + String(ph).replace(/\D/g, ''), textContent: phone(ph) }));
+      offices.append(p);
+    });
+
+    card.replaceChildren(el('div', { className: 'mla' }, main), box, offices);
+
+    const ccOk = !!(m && m.email && officeEmail && officeEmail.toLowerCase() !== m.email.toLowerCase());
+    $('ccRow').hidden = !ccOk;
+    $('ccAddr').textContent = ccOk ? `(${officeEmail})` : '';
+    r._to = to; r._cc = ccOk ? officeEmail : '';
+
+    $('result').hidden = false;
+    $('mlaStep').hidden = false;
+    $('writeStep').hidden = !to;
+    $('formError').hidden = true;
+    preview();
+    try { history.replaceState(null, '', '#riding=' + encodeURIComponent(r.name)); } catch (e) {}
+    if (!quiet) {
+      for (const s of [$('mlaStep'), $('writeStep')]) { s.classList.remove('reveal'); void s.offsetWidth; s.classList.add('reveal'); }
+      $('result').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+
+  /* ---------- compose ---------- */
+  const f = { name: $('name'), addr: $('addr'), subject: $('subject'), msg: $('msg'), cc: $('cc') };
+  function draft() {
+    const r = current, m = r && r.mla;
+    const lines = [];
+    lines.push(m ? `Dear ${m.hon ? 'Hon. ' : ''}${m.name},` : 'Hello,');
+    lines.push('', f.msg.value.trim() || '[your message]', '', 'Sincerely,');
+    lines.push(f.name.value.trim() || '[your name]');
+    if (f.addr.value.trim()) lines.push(f.addr.value.trim());
+    if (r) lines.push(`Constituent, ${r.name}`);
+    return {
+      to: r ? r._to : '',
+      cc: r && r._cc && f.cc.checked ? r._cc : '',
+      subject: f.subject.value.trim(),
+      body: lines.join('\n')
+    };
+  }
+  function preview() {
+    if (!current) return;
+    const d = draft();
+    $('pvTo').textContent = d.to;
+    $('pvCc').textContent = d.cc; $('pvCc').hidden = $('pvCcT').hidden = !d.cc;
+    $('pvSub').textContent = d.subject || '[subject]';
+    $('pvBody').textContent = d.body;
+  }
+  $('form').addEventListener('input', preview);
+
+  function problems() {
+    if (!f.name.value.trim()) return [f.name, 'Add your name so your MLA knows who is writing.'];
+    if (!f.subject.value.trim()) return [f.subject, 'Add a subject line.'];
+    if (!f.msg.value.trim()) return [f.msg, 'Write your message first.'];
+    return null;
+  }
+  function fail(p) {
+    const err = $('formError');
+    err.textContent = p[1]; err.hidden = false; p[0].focus();
+  }
+  $('form').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = problems();
+    if (p) return fail(p);
+    $('formError').hidden = true;
+    const d = draft(), enc = encodeURIComponent;
+    const via = (e.submitter && e.submitter.dataset.via) || 'mailto';
+    const note = $('sendNote');
+    note.textContent = '';
+    if (via === 'gmail') {
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${enc(d.to)}${d.cc ? '&cc=' + enc(d.cc) : ''}&su=${enc(d.subject)}&body=${enc(d.body)}`, '_blank', 'noopener');
+    } else if (via === 'outlook') {
+      window.open(`https://outlook.live.com/mail/0/deeplink/compose?to=${enc(d.to)}${d.cc ? '&cc=' + enc(d.cc) : ''}&subject=${enc(d.subject)}&body=${enc(d.body)}`, '_blank', 'noopener');
+    } else {
+      const body = d.body.replace(/\n/g, '\r\n');
+      location.href = `mailto:${enc(d.to)}?${d.cc ? 'cc=' + enc(d.cc) + '&' : ''}subject=${enc(d.subject)}&body=${enc(body)}`;
+      // A device with no email app set up does nothing at all here, so if this page still has
+      // focus a moment later, point to the other ways to send.
+      setTimeout(() => {
+        if (document.hasFocus()) note.textContent = 'Nothing opened? This device may not have an email app set up. Use Gmail, Outlook.com or Copy message below instead.';
+      }, 1500);
+    }
+  });
+  $('copyMsg').addEventListener('click', () => {
+    const p = problems();
+    if (p) return fail(p);
+    $('formError').hidden = true;
+    copy(draft().body, $('copyMsg'), 'Copy message');
+  });
+
+  /* ---------- network ---------- */
+  async function gql(query, variables, ms) {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ms);
+    try {
+      const res = await fetch(API, {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query, variables }), signal: ctl.signal
+      });
+      if (!res.ok) throw new Error('http ' + res.status);
+      const j = await res.json();
+      if (j.errors || !j.data) throw new Error('bad response');
+      return j.data;
+    } finally { clearTimeout(t); }
+  }
+  const niceDate = iso => new Date(iso + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  /* ---------- start ---------- */
+  const snap = window.MLA_SNAPSHOT;
+  try { load(snap.data); $('dataLine').textContent = `MLA list saved ${niceDate(snap.fetched)}.`; }
+  catch (e) { setStatus('The MLA list could not be loaded. Please reload the page.', true); }
+
+  function fromHash() {
+    const m = location.hash.match(/riding=([^&]+)/);
+    if (!m) return;
+    let name; try { name = decodeURIComponent(m[1]); } catch (e) { return; }
+    const r = ridings.find(x => x.name === name);
+    if (r) show(r, true);
+  }
+  fromHash();
+
+  gql(LIST_QUERY, {}, 10000).then(data => {
+    const keep = current && current.name;
+    load(data);
+    $('dataLine').textContent = 'MLA list checked against the Legislative Assembly’s records just now.';
+    if (keep) { const r = ridings.find(x => x.name === keep); if (r) show(r, true); }
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>
